@@ -1,0 +1,35 @@
+name: Keep Supabase Active
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'  # Cada lunes a las 8:00 UTC
+  workflow_dispatch:      # Permite ejecución manual desde GitHub
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping bqhxoxzjmadbddugmxcd (yoloalquilo / subproyectos)
+        run: |
+          curl -sf \
+            "https://bqhxoxzjmadbddugmxcd.supabase.co/rest/v1/usuarios?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_BQHX_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_BQHX_ANON_KEY }}" \
+            -H "Accept-Profile: yoloalquilo" \
+            && echo "OK: bqhxoxzjmadbddugmxcd" || echo "WARN: bqhxoxzjmadbddugmxcd sin respuesta"
+
+      - name: Ping ioobowfkwhoeahokupxa (rocio)
+        run: |
+          curl -sf \
+            "https://ioobowfkwhoeahokupxa.supabase.co/rest/v1/users?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_IOOB_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_IOOB_ANON_KEY }}" \
+            && echo "OK: ioobowfkwhoeahokupxa" || echo "WARN: ioobowfkwhoeahokupxa sin respuesta"
+
+      - name: Ping gfuufobskwqrgydwgqzj (db_seguros)
+        run: |
+          curl -sf \
+            "https://gfuufobskwqrgydwgqzj.supabase.co/rest/v1/clientes?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_GFUU_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_GFUU_ANON_KEY }}" \
+            && echo "OK: gfuufobskwqrgydwgqzj" || echo "WARN: gfuufobskwqrgydwgqzj sin respuesta"
